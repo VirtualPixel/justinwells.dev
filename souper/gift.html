@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="no-referrer">
+    <meta name="description" content="A gift: Souper Pro, for you and your family.">
+    <title>Your gift | Souper</title>
+    <link rel="icon" href="/souper/icon.png">
+    <link rel="stylesheet" href="/souper/page.css">
+    <style>
+        [hidden] { display: none !important; }
+        main { width: min(27rem, 100% - 2.5rem); padding-block: 2.5rem 4rem; }
+        .mark { width: 72px; height: 72px; border-radius: 17px; display: block; }
+        h1 { font-size: 2rem; margin-top: 1.25rem; }
+        h1:focus-visible { outline: none; }
+        form { margin-top: 1.6rem; }
+        label { display: block; font-weight: 600; margin-top: 1rem; }
+        input { width: 100%; margin-top: 0.35rem; padding: 0.8rem 0.9rem; font: inherit; color: var(--ink); background: transparent; border: 1.5px solid var(--soft); border-radius: 12px; }
+        .hint { color: var(--soft); font-size: 0.95rem; margin-top: 0.35rem; }
+        .show { display: flex; align-items: center; gap: 0.6rem; font-weight: 400; min-height: 44px; margin-top: 0.4rem; }
+        .show input { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--green); }
+        button { width: 100%; min-height: 52px; margin-top: 1.1rem; border: 0; border-radius: 14px; font: inherit; font-weight: 600; background: var(--green); color: var(--on); cursor: pointer; }
+        button:disabled { opacity: 0.6; cursor: default; }
+        .wrong { margin-top: 1rem; padding-left: 0.8rem; border-left: 4px solid #c2452d; }
+        .wrong:empty { display: none; }
+    </style>
+</head>
+<body>
+<main>
+    <img class="mark" src="/souper/icon.png" alt="">
+
+    <section id="loading"><h1 tabindex="-1">Opening your gift</h1></section>
+
+    <section id="typed" hidden>
+        <h1 tabindex="-1">Type your gift code</h1>
+        <p>It starts with SP and stands in the message you got.</p>
+        <form id="codeForm" novalidate>
+            <label for="code">Gift code</label>
+            <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SP-">
+            <p class="wrong" id="codeWrong" role="alert"></p>
+            <button>Continue</button>
+        </form>
+    </section>
+
+    <section id="gift" hidden>
+        <h1 tabindex="-1">Somebody gave you Souper Pro</h1>
+        <p><span id="long"></span> Souper plans your dinners, writes the shopping list and keeps your family on the same page.</p>
+        <form id="account" novalidate>
+            <label for="email">Your email</label>
+            <input id="email" type="email" autocomplete="email" required>
+            <label for="password">Password</label>
+            <input id="password" type="password" autocomplete="current-password" minlength="8" required aria-describedby="passwordHint">
+            <p class="hint" id="passwordHint">New to Souper? Choose one with 8 characters or more. Already have an account? Use the same password.</p>
+            <label class="show"><input id="show" type="checkbox"> Show password</label>
+            <p class="wrong" id="wrong" role="alert"></p>
+            <button id="take">Get Souper Pro</button>
+        </form>
+        <p class="hint">No payment, no card. By continuing you accept the <a href="/souper/terms.html">terms</a> and the <a href="/souper/privacy.html">privacy page</a>.</p>
+    </section>
+
+    <section id="done" hidden>
+        <h1 tabindex="-1">Souper Pro is yours</h1>
+        <p id="doneLong"></p>
+        <p>In the app, sign in with <b id="who"></b> and the same password. Pro is there right away.</p>
+        <p class="hint">Souper isn't in the stores yet. Whoever gave you this tells you when it is.</p>
+    </section>
+
+    <section id="no" hidden>
+        <h1 tabindex="-1" id="noTitle"></h1>
+        <p id="noText"></p>
+        <button id="again" type="button"></button>
+    </section>
+</main>
+<script>
+    const SERVER = 'https://souper-cloud.justinmwells.workers.dev'
+    const $ = id => document.getElementById(id)
+    let code = '', access = '', signedIn = ''
+
+    function show(id) {
+        for (const s of document.querySelectorAll('main > section')) s.hidden = s.id !== id
+        $(id).querySelector('h1').focus()
+    }
+    async function call(path, body) {
+        let r
+        try {
+            r = await fetch(`${SERVER}/v1/${path}`, { method: 'POST', headers: { 'content-type': 'application/json', ...(access ? { authorization: `Bearer ${access}` } : {}) }, body: JSON.stringify(body) })
+        } catch { throw { why: 'Offline' } }
+        const answer = await r.json().catch(() => ({}))
+        if (!r.ok) throw { why: answer.why || 'Other' }
+        return answer
+    }
+    const length = g => g.forGood ? 'Free for good.' : `Free for ${g.days} ${g.days === 1 ? 'day' : 'days'}.`
+
+    // What went wrong with the code itself. Everything else is said beside the form, so nothing typed is lost.
+    const codeEnds = {
+        BadCode: ["We don't know this code", 'Check it against your message, or ask for the link again.', 'Type the code'],
+        UsedUp: ['This gift was already used', 'Each code works a set number of times. Ask whoever sent it for a new one.', 'Type another code'],
+        Stopped: ['This gift was stopped', 'Ask whoever sent it for a new one.', 'Type another code'],
+        TakenBack: ['This gift was taken back', 'Ask whoever sent it for a new one.', 'Type another code'],
+    }
+    const says = {
+        Offline: "We can't reach Souper. Check your connection and try again.",
+        Busy: 'Too many tries. Wait 15 minutes and try again.',
+        BadEmail: "This email doesn't look right.",
+        WeakPassword: 'The password needs 8 characters or more.',
+        WrongPassword: "There is already a Souper account with this email, and the password doesn't match. Try again, or use Forgot the password in the app.",
+    }
+    const say = why => says[why] || 'Something went wrong on our side. Your code is still good. Try again in a moment.'
+    function codeEnd(why) {
+        const [title, text, button] = codeEnds[why]
+        $('noTitle').textContent = title; $('noText').textContent = text; $('again').textContent = button
+        $('again').onclick = () => { $('code').value = ''; $('codeWrong').textContent = ''; show('typed') }
+        show('no')
+    }
+
+    async function look(typed) {
+        code = typed
+        try {
+            const g = await call('gift/look', { code })
+            $('long').textContent = length(g)
+            show('gift')
+        } catch (e) {
+            if (codeEnds[e.why]) return codeEnd(e.why)
+            $('code').value = code; $('codeWrong').textContent = say(e.why)
+            show('typed')
+        }
+    }
+
+    // Somebody new gets an account. Somebody who has one is signed in with the same two fields.
+    async function account(email, password) {
+        if (access && signedIn === email) return
+        access = ''
+        let a
+        try { a = await call('register', { email, password }) } catch (e) {
+            if (e.why !== 'EmailTaken') throw e
+            a = await call('signin', { email, password })
+        }
+        access = a.access; signedIn = email
+    }
+
+    $('codeForm').addEventListener('submit', e => { e.preventDefault(); if ($('code').value.trim()) look($('code').value.trim()) })
+    $('show').addEventListener('change', e => { $('password').type = e.target.checked ? 'text' : 'password' })
+    $('account').addEventListener('submit', async e => {
+        e.preventDefault()
+        const email = $('email').value.trim(), password = $('password').value
+        $('wrong').textContent = ''
+        if (!$('email').checkValidity()) { $('wrong').textContent = says.BadEmail; $('email').focus(); return }
+        if (password.length < 8) { $('wrong').textContent = says.WeakPassword; $('password').focus(); return }
+        $('take').disabled = true; $('take').textContent = 'One moment'
+        try {
+            await account(email, password)
+            const got = await call('gift/redeem', { code })
+            $('password').value = ''
+            $('who').textContent = email
+            $('doneLong').textContent = got.forGood ? 'You have it for good, and nothing is ever charged.' : `You have it until ${new Date(got.until).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}. Nothing is charged after that.`
+            history.replaceState(null, '', location.pathname)
+            call('signout', {}).catch(() => {})
+            show('done')
+        } catch (x) {
+            if (codeEnds[x.why]) codeEnd(x.why)
+            else { if (x.why === 'SignedOut') access = ''; $('wrong').textContent = say(x.why) }
+        } finally { $('take').disabled = false; $('take').textContent = 'Get Souper Pro' }
+    })
+
+    const given = location.hash.slice(1).replace(/%20/g, ' ')
+    if (given) look(given); else show('typed')
+</script>
+</body>
+</html>
