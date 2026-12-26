@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Justin Wells: app and game developer</title>
+    <meta name="description" content="App and game developer in Pittsburgh, {{years}} years in. ColorSense, Souper and the Vippy mods for R.E.P.O., with {{downloads}} downloads.">
+    <meta property="og:title" content="Justin Wells: app and game developer">
+    <meta property="og:description" content="{{years}} years of code. ColorSense, Souper and {{downloads}} mod downloads.">
+    <meta property="og:image" content="https://justinwells.dev/images/self.jpg">
+    <meta property="og:url" content="https://justinwells.dev/">
+    <link rel="icon" type="image/jpeg" href="/images/self.jpg">
+    <link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="top wrap">
+    <a class="me" href="/">Justin Wells</a>
+    <nav aria-label="Sections">
+        <a href="#colorsense">ColorSense</a>
+        <a href="#souper">Souper</a>
+        <a href="#mods">Mods</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="wrap hero-grid">
+            <div class="hero-text">
+                <h1>{{years}} years of building apps and games.</h1>
+                <p class="lead">My mods have been downloaded {{downloads}} times. {{heroApps}}</p>
+                <p>I'm Justin, an app and game developer in Pittsburgh. I design it, build it, ship it and answer the email myself. The apps come out under my company, CodeBrew, LLC, and the mods under the name Vippy.</p>
+            </div>
+            <figure class="portrait" id="portrait">
+                <img src="/assets/justin.webp" width="800" height="800" alt="Justin Wells at his desk, in glasses and a red and black flannel shirt">
+                <span class="ring" aria-hidden="true"></span>
+                <figcaption><i class="swatch"></i><span id="reading">The red on this page is from the shirt.</span></figcaption>
+            </figure>
+        </div>
+        <div class="flannel" aria-hidden="true"></div>
+    </section>
+
+    <section class="colorsense" id="colorsense">
+        <div class="wrap">
+            <div class="split">
+                <div>
+                    <h2>ColorSense</h2>
+                    <p class="lead">Point your camera at something and know what color it is.</p>
+                    <p>It picks from a list of 30,000 names and gives you the hex, RGB and the rest. It works offline. If you're colorblind, Enhance pulls apart the colors you mix up, live in the camera. I tested that on 165 real color vision plates.</p>
+                    <p>It runs on iPhone, iPad, Mac, Apple Watch, Android and Wear OS.</p>
+                    <p class="small">{{colorsenseVersion}}</p>
+                    <p class="links">
+                        {{colorsenseLinks}}
+                        <a href="/colorsense/">More about it</a>
+                    </p>
+                </div>
+                {{colorsenseShots}}
+            </div>
+            <figure class="plate">
+                <div class="compare" style="--x:50%">
+                    <img src="/assets/plate-after.webp" width="900" height="900" alt="With Enhance on, the number 74 stands out from the dots" loading="lazy">
+                    <img class="over" src="/assets/plate-before.webp" width="900" height="900" alt="Without Enhance, the same dots with the number hard to find" loading="lazy">
+                    <input type="range" min="0" max="100" value="50" aria-label="Slide between Enhance off and on">
+                </div>
+                <figcaption>
+                    <h3>There's a number in here.</h3>
+                    <p>This is a test plate the way someone with deuteranopia sees it, a kind of red-green color blindness. Slide to the left and Enhance is on.</p>
+                </figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="souper" id="souper">
+        <div class="wrap split">
+            {{souperShots}}
+            <div>
+                {{souperStatus}}
+                <h2>Souper</h2>
+                <p class="lead">It answers "what's for dinner?" for the whole family.</p>
+                <p>Souper plans the week around who's eating, what they're allergic to and what's already in the fridge. It writes the shopping list, everyone in the family shares it, and then it walks you through cooking one step at a time. Two people can split the steps.</p>
+                <p>There are more than 2,500 recipes in it.{{souperWhere}}</p>
+                {{souperLinks}}
+                <img class="stickers" src="/assets/souper-stickers.webp" width="1840" height="222" alt="Eight stickers of a smiling bowl of soup, one in a chef's hat, one in sunglasses" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    {{otherApps}}
+
+    <section class="mods" id="mods">
+        <div class="wrap">
+            <h2>{{downloads}} downloads, one very silly game</h2>
+            <p class="lead">R.E.P.O. is a co-op horror game about carrying a grand piano past things that want you dead. I put out my first mod for it in February 2026. There are {{modCount}} now.</p>
+
+            <figure class="wide">
+                <div class="compare" style="--x:50%">
+                    <img src="/assets/truck-fidelity.webp" width="1000" height="1000" alt="The same scene with REPOFidelity: the sign and the edges are sharp" loading="lazy">
+                    <img class="over" src="/assets/truck-vanilla.webp" width="1000" height="1000" alt="A Semibot in a straw hat by the extraction point, in the game's own blurry picture" loading="lazy">
+                    <input type="range" min="0" max="100" value="50" aria-label="Slide between the game's own picture and REPOFidelity">
+                </div>
+                <figcaption>
+                    <h3><a href="https://thunderstore.io/c/repo/p/Vippy/REPOFidelity/">REPOFidelity</a></h3>
+                    <p>The game draws a tiny picture and blows it up. This mod draws the real thing, with DLSS, FSR and proper ultrawide. Read the price on the sign on both sides.</p>
+                </figcaption>
+            </figure>
+
+            <div class="clips">
+                <figure>
+                    <video src="/assets/chaos.mp4" poster="/assets/chaos.webp" width="720" height="406" muted loop playsinline preload="none" aria-label="Everything in a level being shrunk with the ray gun"></video>
+                    <figcaption>
+                        <h3><a href="https://thunderstore.io/c/repo/p/Vippy/ShrinkerGun/">Shrinker Gun</a></h3>
+                        <p>Shrinks monsters, loot and your friends. It also grows them, which is worse.</p>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <video src="/assets/heal.mp4" poster="/assets/heal.webp" width="720" height="486" muted loop playsinline preload="none" aria-label="A Semibot losing pieces as it takes damage and getting them back"></video>
+                    <figcaption>
+                        <h3><a href="https://thunderstore.io/c/repo/p/Vippy/BattleScars/">Battle Scars</a></h3>
+                        <p>Semibots crack and lose limbs as their health drops, so you can see across the room who needs help.</p>
+                    </figcaption>
+                </figure>
+            </div>
+
+            <ol class="ledger">
+                {{mods}}
+            </ol>
+            <p class="small">Download numbers come from Thunderstore and update daily. The total counts every Vippy mod, <a href="https://thunderstore.io/c/repo/p/Vippy/">the rest are over there</a>. Some of the source is <a href="https://github.com/VirtualPixel">on GitHub</a>.</p>
+        </div>
+    </section>
+
+    <section class="work" id="work">
+        <div class="wrap work-grid">
+            <h2>What {{years}} years gets you</h2>
+            <div>
+                <p class="lead">Somebody who has done the hard parts before.</p>
+                <p>I've built healthcare apps, connected phones to secure hardware, and taken my own apps from an empty folder to both stores. I write native iOS in SwiftUI, cross-platform apps in Kotlin and Ionic, and C# mods that hold up when a whole lobby is running them.</p>
+                <p>Accessibility is why I got into this. An app that only works for people with perfect eyes isn't finished.</p>
+                <p class="links"><a class="button" href="mailto:justin@justinwells.dev">Work with me</a> <a href="https://www.linkedin.com/in/virtualpixels/">LinkedIn</a> <a href="https://github.com/VirtualPixel">GitHub</a></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="wrap">
+            <h2><a href="mailto:justin@justinwells.dev">justin@justinwells.dev</a></h2>
+            <p>Got a project, a job or a bug? Write me. I'm also on <a href="https://github.com/VirtualPixel">GitHub</a>, <a href="https://www.linkedin.com/in/virtualpixels/">LinkedIn</a> and <a href="https://thunderstore.io/c/repo/p/Vippy/">Thunderstore</a>.</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="flannel" aria-hidden="true"></div>
+    <div class="wrap foot">
+        <p>&copy; {{year}} CodeBrew, LLC, Pittsburgh, Pennsylvania. ColorSense and my other apps are published by CodeBrew, LLC.</p>
+        <p><a href="/colorsense/privacy-policy.html">ColorSense privacy policy</a> <a href="/colorsense/report/">Report a problem</a></p>
+    </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

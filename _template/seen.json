@@ -1,0 +1,26 @@
+{
+  "downloads": 2524694,
+  "icons": {
+    "SharedUpgradesPlus": "https://ccdn.thunderstore.io/live/repository/icons/Vippy-SharedUpgradesPlus-1.7.2.png",
+    "ScalerCore": "https://ccdn.thunderstore.io/live/repository/icons/Vippy-ScalerCore-1.1.2.png",
+    "REPOFidelity": "https://ccdn.thunderstore.io/live/repository/icons/Vippy-REPOFidelity-1.8.3.png",
+    "ShrinkerGun": "https://ccdn.thunderstore.io/live/repository/icons/Vippy-ShrinkerGun-0.7.5.png",
+    "CartFix": "https://ccdn.thunderstore.io/live/repository/icons/Vippy-CartFix-1.0.6.png",
+    "BattleScars": "https://ccdn.thunderstore.io/live/repository/icons/Vippy-BattleScars-1.2.6.png",
+    "BigFriendlyButton": "https://ccdn.thunderstore.io/live/repository/icons/Vippy-BigFriendlyButton-1.0.2.png",
+    "ZeroGravityExtraction": "https://ccdn.thunderstore.io/live/repository/icons/Vippy-ZeroGravityExtraction-1.2.4.png",
+    "Behemoths": "https://ccdn.thunderstore.io/live/repository/icons/Vippy-Behemoths-1.2.0.png"
+  },
+  "shots": {
+    "colorsense": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/61/7f/a4/617fa458-1782-2a05-fe24-6fecd58c8b9c/01-hook.png/620x1344bb.webp",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ea/d9/c6/ead9c608-8448-7c7d-8f86-96467492d65c/02-enhance.png/620x1344bb.webp",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/8d/c6/4e/8dc64e69-c70c-848b-e0ee-fa4b15372e00/03-describe.png/620x1344bb.webp",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/6f/b2/af/6fb2af61-8c9f-e4b3-0c2c-cf5864b93991/04-photo.png/620x1344bb.webp",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/db/64/99/db6499ba-f356-606c-ccfe-2b2bb9bfc7dc/05-find.png/620x1344bb.webp",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/91/3e/96/913e967b-00ae-b0e6-80bc-65c15e28e9a8/06-colortest.png/620x1344bb.webp",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/17/5f/5b/175f5b4c-2366-9606-c132-fd348f0cf8ac/07-labels.png/620x1344bb.webp",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a4/46/59/a44659fe-e196-5bee-8d6f-eacadffde217/08-sync.png/620x1344bb.webp"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+name: Refresh the home page
+
+on:
+  schedule:
+    - cron: "23 9 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["_template/**"]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: refresh
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -qq webp
+      - run: node _template/refresh.mjs
+      - name: Publish if something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add index.html assets _template/seen.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh store numbers and pictures"
+          git push
+          # A push made with this token does not start a Pages build.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

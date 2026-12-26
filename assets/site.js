@@ -10,6 +10,23 @@ const seen = new IntersectionObserver(entries => {
 }, { threshold: 0.4 })
 for (const clip of document.querySelectorAll('video')) still ? clip.controls = true : seen.observe(clip)
 
+// App pictures move along by one while they are on screen, unless someone is looking closer or pressed Pause.
+for (const reel of document.querySelectorAll('.reel')) {
+    const strip = reel.querySelector('.strip'), button = reel.querySelector('button')
+    if (still || strip.scrollWidth <= strip.clientWidth + 1) continue
+    let paused = false, onScreen = false, touched = 0
+    button.hidden = false
+    button.addEventListener('click', () => { paused = !paused; button.textContent = paused ? 'Play' : 'Pause' })
+    for (const kind of ['pointerdown', 'wheel', 'keydown']) strip.addEventListener(kind, () => { touched = Date.now() }, { passive: true })
+    new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting }, { threshold: 0.4 }).observe(strip)
+    setInterval(() => {
+        if (paused || !onScreen || document.hidden || strip.matches(':hover, :focus-visible') || Date.now() - touched < 8000) return
+        const step = strip.children[1].offsetLeft - strip.children[0].offsetLeft
+        const atEnd = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - step / 2
+        strip.scrollTo({ left: atEnd ? 0 : strip.scrollLeft + step, behavior: 'smooth' })
+    }, 3500)
+}
+
 // Point at the photo and read its color, like the app does with the camera.
 const portrait = document.getElementById('portrait'), photo = portrait.querySelector('img'), ring = portrait.querySelector('.ring')
 const canvas = document.createElement('canvas'), size = 200

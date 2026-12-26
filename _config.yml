@@ -1,1 +1,2 @@
+exclude: [_template]
 include: [".well-known"]

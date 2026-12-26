@@ -1,0 +1,35 @@
+{
+  "codingSince": "2013-12-26",
+  "mods": {
+    "team": "Vippy",
+    "communities": ["repo"],
+    "hide": ["RobeCalling", "WrongLever", "Wink", "PourDecisions", "StatsCore"],
+    "names": { "ScalerCore": "ScalerCore", "REPOFidelity": "REPOFidelity" },
+    "lines": {
+      "SharedUpgradesPlus": "One of you buys the upgrade, the whole team can get it.",
+      "ScalerCore": "The library behind the shrinking. Other people's mods run on it too.",
+      "REPOFidelity": "The sharp picture from up there.",
+      "ShrinkerGun": "The shrink ray.",
+      "CartFix": "Full carts stop handling like a boat.",
+      "BattleScars": "Damage you can see on your friends.",
+      "BigFriendlyButton": "Extraction gets a button, and you can take it back.",
+      "ZeroGravityExtraction": "Loot floats up the chute, so you can stack it to the ceiling.",
+      "Behemoths": "Deep in a run, a whole level of bosses."
+    }
+  },
+  "apps": {
+    "appleArtist": 1672850130,
+    "colorsense": "com.wells.justin.ColorSenseiOS",
+    "souper": "dev.justinwells.souper",
+    "alt": {
+      "01-hook": "Name any color with your camera: a macaron read as Cafe Creme",
+      "02-enhance": "A color vision plate without Enhance, and with Enhance, where 74 shows up",
+      "03-describe": "Typing cozy autumn cabin and getting a palette called Ember Cabin",
+      "04-photo": "A palette made from a photo of Girl with a Pearl Earring",
+      "05-find": "Find lights up the red strawberries and dims everything else",
+      "06-colortest": "The color vision test with a practice plate and a number pad",
+      "07-labels": "Name tags on every color in the camera view",
+      "08-sync": "The same palettes on a tablet, a phone and a watch"
+    }
+  }
+}
