@@ -1,10 +1,27 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "dev.justinwells.panlark.debug",
-      "sha256_cert_fingerprints": ["DF:2C:6D:17:E3:B4:E6:A6:ED:ED:DC:3A:34:68:CF:38:C0:40:F7:A4:75:99:DA:FD:14:3F:F7:49:FB:1C:6A:52"]
+      "sha256_cert_fingerprints": [
+        "DF:2C:6D:17:E3:B4:E6:A6:ED:ED:DC:3A:34:68:CF:38:C0:40:F7:A4:75:99:DA:FD:14:3F:F7:49:FB:1C:6A:52"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.justinwells.souper",
+      "sha256_cert_fingerprints": [
+        "B2:A9:AB:D0:F6:6E:77:FB:82:56:C9:99:88:5B:51:FD:60:6B:5D:29:BF:E7:08:CA:29:9E:15:56:63:2A:24:03",
+        "7C:BF:A2:92:AF:7E:15:4E:DC:B2:8D:09:09:9C:6D:A5:0B:7A:13:E9:3C:B3:EE:7F:8A:B5:67:E8:44:F0:92:79"
+      ]
     }
   }
 ]
