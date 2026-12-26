@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.justinwells.panlark.debug",
+      "sha256_cert_fingerprints": ["DF:2C:6D:17:E3:B4:E6:A6:ED:ED:DC:3A:34:68:CF:38:C0:40:F7:A4:75:99:DA:FD:14:3F:F7:49:FB:1C:6A:52"]
+    }
+  }
+]

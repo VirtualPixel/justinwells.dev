@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="no-referrer">
+    <meta name="description" content="An invite to share a kitchen in Souper.">
+    <title>Join a kitchen | Souper</title>
+    <link rel="icon" href="/souper/icon.png">
+    <style>
+        :root { --bg: #f5f7f3; --surface: #fff; --text: #17201b; --subtle: #5c675f; --rule: #dfe5dc; --main: #1c6944; --on-main: #fff; }
+        @media (prefers-color-scheme: dark) { :root { --bg: #0e1411; --surface: #18201c; --text: #edf3ee; --subtle: #9daaa1; --rule: #29342d; --main: #74cb9c; --on-main: #06281a; } }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+        main { max-width: 440px; margin: 0 auto; padding: 3rem 1.25rem; }
+        img { width: 72px; height: 72px; border-radius: 17px; display: block; margin-bottom: 1.25rem; }
+        h1 { font-size: 1.75rem; line-height: 1.2; margin-bottom: 0.6rem; }
+        p { margin-bottom: 1rem; }
+        .open { display: block; text-align: center; background: var(--main); color: var(--on-main); font-weight: 600; text-decoration: none; padding: 0.95rem; border-radius: 14px; margin: 1.5rem 0; }
+        .code { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 1rem 1.15rem; margin-bottom: 1.5rem; }
+        .code b { display: block; font: 600 1.6rem ui-monospace, Menlo, monospace; letter-spacing: 0.08em; user-select: all; }
+        .small { color: var(--subtle); font-size: 0.95rem; margin: 0; }
+    </style>
+</head>
+<body>
+<main>
+    <img src="/souper/icon.png" alt="">
+    <div id="invite" hidden>
+        <h1>You're invited to a kitchen</h1>
+        <p>Join it in Souper and you'll see the same dinners and the same shopping list.</p>
+        <a id="open" class="open" href="#">Open Souper</a>
+        <div class="code"><span class="small">Or type this code in the app</span><b id="code"></b></div>
+        <p class="small">Nothing happens when you tap the button? Then Souper isn't on this phone. It isn't in the stores yet, so ask the person who invited you.</p>
+    </div>
+    <div id="broken">
+        <h1>This invite is incomplete</h1>
+        <p>The code at the end of the link is missing. Ask for the link again, or for the 8 letters and numbers, and type them in Souper.</p>
+    </div>
+</main>
+<script>
+    const code = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '')
+    if (code.length === 8) {
+        document.getElementById('code').textContent = code.slice(0, 4) + ' ' + code.slice(4)
+        document.getElementById('open').href = 'souper://join?c=' + code
+        document.getElementById('invite').hidden = false
+        document.getElementById('broken').hidden = true
+    }
+</script>
+</body>
+</html>
