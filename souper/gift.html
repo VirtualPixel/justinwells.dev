@@ -23,6 +23,7 @@
         .show input { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--green); }
         button { width: 100%; min-height: 52px; margin-top: 1.1rem; border: 0; border-radius: 14px; font: inherit; font-weight: 600; background: var(--green); color: var(--on); cursor: pointer; }
         button:disabled { opacity: 0.6; cursor: default; }
+        .quiet { background: none; color: var(--green); border: 1.5px solid var(--green); }
         .wrong { margin-top: 1rem; padding-left: 0.8rem; border-left: 4px solid #c2452d; }
         .wrong:empty { display: none; }
     </style>
@@ -45,7 +46,7 @@
     </section>
 
     <section id="gift" hidden>
-        <h1 tabindex="-1">Somebody gave you Souper Pro</h1>
+        <h1 tabindex="-1" id="giftTitle">Somebody gave you Souper Pro</h1>
         <p><span id="long"></span> Souper plans your dinners, writes the shopping list and keeps your family on the same page.</p>
         <form id="account" novalidate>
             <label for="email">Your email</label>
@@ -57,12 +58,14 @@
             <p class="wrong" id="wrong" role="alert"></p>
             <button id="take">Get Souper Pro</button>
         </form>
+        <p class="hint">Do you use Sign in with Apple in Souper? That doesn't work on this page yet. Open Souper and type your code in Settings.</p>
         <p class="hint">No payment, no card. By continuing you accept the <a href="/souper/terms.html">terms</a> and the <a href="/souper/privacy.html">privacy page</a>.</p>
     </section>
 
     <section id="done" hidden>
         <h1 tabindex="-1">Souper Pro is yours</h1>
         <p id="doneLong"></p>
+        <p id="paying" hidden>You also pay for Souper Pro in a store. You can cancel that now, your gift stays.</p>
         <p>In the app, sign in with <b id="who"></b> and the same password. Pro is there right away.</p>
         <p class="hint">Souper isn't in the stores yet. Whoever gave you this tells you when it is.</p>
     </section>
@@ -71,6 +74,7 @@
         <h1 tabindex="-1" id="noTitle"></h1>
         <p id="noText"></p>
         <button id="again" type="button"></button>
+        <button id="mine" class="quiet" type="button" hidden>I used it before</button>
     </section>
 </main>
 <script>
@@ -112,14 +116,18 @@
         const [title, text, button] = codeEnds[why]
         $('noTitle').textContent = title; $('noText').textContent = text; $('again').textContent = button
         $('again').onclick = () => { $('code').value = ''; $('codeWrong').textContent = ''; show('typed') }
+        $('mine').hidden = why !== 'UsedUp' && why !== 'Stopped'
         show('no')
     }
+
+    // Whoever has this gift already gets it again after signing in, also when the code itself is used up.
+    $('mine').onclick = () => { $('giftTitle').textContent = 'Sign in to see your gift'; $('long').textContent = ''; show('gift') }
 
     async function look(typed) {
         code = typed
         try {
             const g = await call('gift/look', { code })
-            $('long').textContent = length(g)
+            $('giftTitle').textContent = 'Somebody gave you Souper Pro'; $('long').textContent = length(g)
             show('gift')
         } catch (e) {
             if (codeEnds[e.why]) return codeEnd(e.why)
@@ -155,6 +163,7 @@
             $('password').value = ''
             $('who').textContent = email
             $('doneLong').textContent = got.forGood ? 'You have it for good, and nothing is ever charged.' : `You have it until ${new Date(got.until).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}. Nothing is charged after that.`
+            $('paying').hidden = !(got.paid && got.paid.renews)
             history.replaceState(null, '', location.pathname)
             call('signout', {}).catch(() => {})
             show('done')
