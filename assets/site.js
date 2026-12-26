@@ -1,0 +1,35 @@
+for (const box of document.querySelectorAll('.compare')) {
+    const slider = box.querySelector('input')
+    slider.addEventListener('input', () => box.style.setProperty('--x', slider.value + '%'))
+}
+
+// Clips only run while they are on screen. With reduced motion they wait for the play button.
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+const seen = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) isIntersecting ? target.play().catch(() => { target.controls = true }) : target.pause()
+}, { threshold: 0.4 })
+for (const clip of document.querySelectorAll('video')) still ? clip.controls = true : seen.observe(clip)
+
+// Point at the photo and read its color, like the app does with the camera.
+const portrait = document.getElementById('portrait'), photo = portrait.querySelector('img'), ring = portrait.querySelector('.ring')
+const canvas = document.createElement('canvas'), size = 200
+let pixels
+function read(event) {
+    if (!photo.complete || !photo.naturalWidth) return
+    if (!pixels) {
+        canvas.width = canvas.height = size
+        const context = canvas.getContext('2d', { willReadFrequently: true })
+        context.drawImage(photo, 0, 0, size, size)
+        pixels = context.getImageData(0, 0, size, size).data
+    }
+    const box = photo.getBoundingClientRect(), x = (event.clientX - box.left) / box.width, y = (event.clientY - box.top) / box.height
+    if (x < 0 || y < 0 || x >= 1 || y >= 1) return
+    const at = (Math.floor(y * size) * size + Math.floor(x * size)) * 4
+    const hex = '#' + [...pixels.slice(at, at + 3)].map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase()
+    ring.style.left = x * 100 + '%'
+    ring.style.top = y * 100 + '%'
+    portrait.style.setProperty('--pick', hex)
+    document.getElementById('reading').textContent = hex
+}
+portrait.addEventListener('pointermove', read)
+portrait.addEventListener('pointerdown', read)
