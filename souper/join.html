@@ -33,8 +33,8 @@
         <p>Join it in Souper and you'll see the same dinners and the same shopping list.</p>
         <a id="open" class="open" href="#">Open Souper</a>
         <div class="code"><span class="small">Or type this code in the app</span><b id="code"></b></div>
-        <p class="small">Nothing happens when you tap the button? Then Souper isn't on this phone yet. Get it for free from Google Play, then open this link again. The iPhone app is on its way.</p>
-        <p class="stores"><a href="https://play.google.com/store/apps/details?id=dev.justinwells.souper">Google Play</a></p>
+        <p class="small">Nothing happens when you tap the button? Then Souper isn't on this phone yet. Get it for free from Google Play. If the invite isn't there when you open the app, open this link again. The iPhone app is on its way.</p>
+        <p class="stores"><a id="play" href="https://play.google.com/store/apps/details?id=dev.justinwells.souper">Google Play</a></p>
     </div>
     <div id="broken">
         <h1>This invite is incomplete</h1>
@@ -46,6 +46,7 @@
     if (code.length === 8) {
         document.getElementById('code').textContent = code.slice(0, 4) + ' ' + code.slice(4)
         document.getElementById('open').href = 'souper://join?c=' + code
+        document.getElementById('play').href += '&referrer=' + encodeURIComponent('souper://join?c=' + code)
         document.getElementById('invite').hidden = false
         document.getElementById('broken').hidden = true
     }
